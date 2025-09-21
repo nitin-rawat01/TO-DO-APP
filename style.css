@@ -1,0 +1,196 @@
+/* defining color pallet in root: using css variables */
+:root{
+    --background: #101114;
+    --primary-color: #1C1D20;
+    --secondary-color: #4A4D57;
+    --accent-color: #00FFC4;
+    --text-color: #f9f9f9;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+/*In the HTML we define our setting for out fonts */
+html{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16pt;
+    color: var(--text-color);
+}
+
+body{
+    /* so it covers the entire size of screen */
+    min-height: 100vh;
+    padding: 10px;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1{
+    margin-top: 100px;
+    margin-bottom: 20px;
+    font-size: 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--accent-color);
+}
+
+.wrapper{
+    /* width and max-width will make sure that on smaller devices the width will be  100% and on the larger devices it can still be 700px */
+    width: 700px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    gap: 10px;
+}
+
+#todo-input{
+    /* This ensures that element total size stays consistent even when you add padding or border this make easier to control the layout and design */
+    box-sizing: border-box;
+    padding: 12px 20px;
+    /* covers the entier width of the wrapper */
+    width: 100%;
+    background: none;
+    border: 2px solid var(--secondary-color);
+    border-radius: 1000px;
+    /* this will inherit the all the font setting we previously define */
+    font:inherit;
+    color: var(--text-color);
+    caret-color:var(--accent-color); 
+}
+
+/* focus: highligthing of the text field that comes automatically from the browser and it looks diff in each broswer and somewhat disrupt our modern desing */
+/* to remove this: this will eliminate the highligthing effect on input field */
+#todo-input:focus{
+    outline: none;
+}
+form{
+    position: relative;
+}   
+#add-button{
+/* absolute position of button is related to form tag */
+    position: absolute;
+    top:0;
+    right: 0;
+/* adding more styles to make it look better */
+    background-color: var(--accent-color);
+    height: 100%;
+    padding: 0 30px;
+    border: none;
+    border-radius: 1000px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--background);
+    cursor: pointer;
+}
+/* styling the li tag */
+.todo{
+    margin-bottom: 10px;
+    padding: 0 16px;
+    background-color: var(--primary-color);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.todo .todo-text{
+    /* note: previously we set padding: 0; now todo-text can set the height of the entire todo */
+    padding: 15px;
+    /* we want this to do text to fill out the entire to do item: this will increase our clickable area */
+    padding-right: 0;
+    /* this ensures that  todo-text takes as much width as possible within this parent element*/
+    flex-grow: 1;
+    /* making graying out effect smother */
+    transition: 200ms ease; 
+}
+
+.delete-button{
+    padding: 3px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.delete-button span{
+  color: var(--secondary-color);
+}
+.delete-button span{
+    transition: 200ms ease;
+}
+.delete-button:hover span{
+    color: red;
+}
+
+
+/* styling the checkbox  */
+.custom-checkbox{
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    /* using min-height and min-width to make sure circle is not squesh */
+    min-height: 20px;
+    min-width: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* flex-shrink: 0 to prevent it to get squeez by other flexbox elements */
+    flex-shrink: 0;
+    transition: 200ms ease;
+    cursor: pointer;
+}
+
+/* to hide the check mark when it's not fill out*/
+.custom-checkbox span{
+    color: transparent;
+}
+
+/* changing the appearance of the custom check box depending upon whether actual check box is check or not */
+/* first select the actual checkbox with pseudo class of checked and then use ~(sibling selector) to select our custom-checkbox next to it */
+/* they are always in sync */
+input[type="checkbox"]:checked ~ .custom-checkbox{
+    background-color: var(--accent-color);
+}
+
+/* now to make our check mark visible again */
+input[type="checkbox"]:checked ~ .custom-checkbox span{
+    color: var(--primary-color);
+}
+
+
+/* strike through todo text when to do text is checked */
+input[type="checkbox"]:checked ~ .todo-text{
+    text-decoration: line-through;
+    color: var(--secondary-color)
+}
+/* hidding actual checkbox */
+input[type="checkbox"]{
+    display:none;
+}
+
+/* Responsiveness */
+/* only apply to devices that are smaller than 500px */
+@media(max-width: 500px){
+
+    html{
+        font-size: 12pt;
+
+    }
+    #add-button{
+        position:unset;
+        width: 100%;
+        margin-top: 10px;
+        padding: 15px;
+        height: auto;
+    }
+    h1{
+        margin-top: 15px;
+        /* vw: display width, this means smaller on smaller devices */
+        font-size: 15vw;
+    }
+
+}
